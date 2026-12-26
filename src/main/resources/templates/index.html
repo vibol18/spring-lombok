@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+<body>
+    <form action="" id="product_form" class="from p-3 show rounded-3 w-25 m-auto border mt-5 shadow">
+        <label for="" class="form-label">Name</label>
+        <input type="text" id="name" name="name" class="form-control">
+        <label for="" class="form-label">Price</label>
+        <input type="text" id="price" class="form-control">
+        <label for="" class="form-label">Stock</label>
+        <input type="text" id="stock" class="form-control">
+        <button type="submit" class="btn btn-success mt-2">Create</button>
+    </form>
+
+    <table class="table table-bordered table-hover w-50 m-auto mt-5">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+        <tbody id="output">
+            
+        </tbody>
+    </table>
+</body>
+<script>
+    const output = document.getElementById("output")
+    async function getAllPro(){
+        try {
+            const res = await fetch("http://localhost:8080/products/getProduct")
+            if (!res.ok) {
+                throw new Error ("Cannot get Products")
+            }
+            const data = await res.json()
+            output.innerHTML=""
+            data.forEach(p=>{
+                output.innerHTML+=`
+                <tr>
+                <th>${p.id}</th>
+                <th>${p.name}</th>
+                <th>${p.price}</th>
+                <th>${p.stock}</th>
+               </tr>
+                `
+            })
+        } catch (error) {
+            console.log(error);
+            
+        }
+    }
+    getAllPro()
+    
+</script>
+</html>
